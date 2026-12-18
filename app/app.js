@@ -221,7 +221,7 @@
     add(copy, metadata(item));
     add(copy, el('p', 'synopsis', item.overview));
     var actions = add(copy, el('div', 'actions'));
-    var play = add(actions, button('', 'button light', function () { if (item.type === 'tv') details(item); else { state.selected = item; providerPicker(); } }));
+    var play = add(actions, button('', 'button light', function () { if (item.type === 'tv') details(item); else { state.selected = item; startPlayer(preferredProvider()); } }));
     add(play, el('span', 'symbol', '\u25b6')); add(play, el('span', '', 'Play ' + (item.type === 'tv' ? 'series' : 'movie')));
     var info = add(actions, button('', 'button', function () { details(item); }));
     add(info, el('span', 'symbol', '\u24d8')); add(info, el('span', '', 'View details'));
@@ -402,7 +402,7 @@
     add(layout, picture(item, 'detail-poster', 'poster', false));
     var copy = add(layout, el('div', 'detail-copy'));
     var meta = add(copy, metadata(item));
-    var description = add(copy, el('p', 'description', item.overview || 'Choose a provider to start watching.'));
+    var description = add(copy, el('p', 'description', item.overview || 'Start watching with the recommended player.'));
     var seasonSelect; var episodeSelect; var episodeNote; var episodeVersion = 0;
     if (item.type === 'tv') {
       var fields = add(copy, el('div', 'episode-fields'));
@@ -422,12 +422,12 @@
       }
     }
     var errorNode = add(copy, el('p', 'error')); errorNode.setAttribute('role', 'alert');
-    var play = add(copy, button(item.type === 'tv' ? 'Play episode' : 'Choose provider & play movie', 'button primary', function () {
+    var play = add(copy, button(item.type === 'tv' ? 'Play episode' : 'Play movie', 'button primary', function () {
       if (item.type === 'tv') {
         state.season = Number(seasonSelect.value); state.episode = Number(episodeSelect.value);
         if (!/^\d+$/.test(seasonSelect.value) || !/^\d+$/.test(episodeSelect.value) || state.season < 1 || state.episode < 1 || state.season > 9999 || state.episode > 9999) { errorNode.textContent = 'Choose valid season and episode numbers.'; return; }
       }
-      if (item.type === 'tv') startPlayer(preferredProvider()); else providerPicker(true);
+      startPlayer(preferredProvider());
     }));
     add(copy, listButton(item));
     if (state.credential && item.type === 'tv') play.disabled = true;
