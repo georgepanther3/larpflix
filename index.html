@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="LARPFLIX. Movies and series, made for your TV remote.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>LARPFLIX</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to movies</a>
+  <header class="header">
+    <a class="brand" href="#main" aria-label="LARPFLIX home"><span class="brand-word">LARPFLIX</span></a>
+    <nav aria-label="Main navigation" id="nav">
+      <button data-page="search" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m16 16 5 5"></path></svg><span class="sr-only">Search</span></button>
+      <button data-page="home" class="nav-item active" aria-current="page">Home</button>
+      <button data-page="movies" class="nav-item">Movies</button>
+      <button data-page="series" class="nav-item">Series</button>
+      <button data-page="mylist" class="nav-item">My List</button>
+      <button data-page="tv" class="nav-item">TV <span class="soon-dot" aria-hidden="true"></span></button>
+    </nav>
+    <button id="settings" class="settings-button" aria-label="Open settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a2 2 0 0 0 3.5 1.3l.8.5a2 2 0 0 0 2.8 2.8l.5.8A2 2 0 0 0 21 12a2 2 0 0 0-1.3 3.5l-.5.8a2 2 0 0 0-2.8 2.8l-.8.5A2 2 0 0 0 12 21a2 2 0 0 0-3.5-1.3l-.8-.5a2 2 0 0 0-2.8-2.8l-.5-.8A2 2 0 0 0 3 12a2 2 0 0 0 1.3-3.5l.5-.8a2 2 0 0 0 2.8-2.8l.8-.5A2 2 0 0 0 12 3.5Z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></button>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div id="modal-root"></div>
+  <div id="player" class="player" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app/core.js"></script>
+  <script src="app/catalog.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>
